@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6f1">
+  <meta name="description" content="船橋のおいしいお店を、気分やジャンルから探そう。地元で味わいたいグルメを紹介する船橋ごはん案内。">
+  <title>ふなばし、ごはん日和。｜船橋のおいしいお店案内</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #26332f;
+      --muted: #78817b;
+      --paper: #f8f6f1;
+      --white: #fffefa;
+      --green: #355a4b;
+      --orange: #e48b59;
+      --line: #e8e4da;
+      --serif: "Playfair Display", Georgia, serif;
+      font-family: "Noto Sans JP", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { color: inherit; }
+
+    .topbar {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1240px;
+      padding: 0 34px;
+      margin: 0 auto;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-mark {
+      width: 36px; height: 36px; display: grid; place-items: center;
+      border-radius: 50%; background: var(--green); color: white; font-size: 17px;
+    }
+    .brand-name { font-size: 14px; font-weight: 800; letter-spacing: .08em; }
+    .brand-name small { display: block; color: var(--muted); font-size: 9px; font-weight: 500; letter-spacing: .12em; }
+    .nav { display: flex; gap: 32px; align-items: center; color: #53605a; font-size: 12px; }
+    .nav a:hover { color: var(--orange); }
+    .nav-cta { padding: 11px 18px; border: 1px solid #d5d9d1; border-radius: 30px; }
+
+    .hero {
+      position: relative; overflow: hidden; min-height: 488px; display: flex; align-items: center;
+      background: #e9eee7;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0 0 0 45%;
+      background: linear-gradient(90deg, #e9eee7 0%, rgba(233,238,231,.12) 36%, rgba(31,35,29,.08) 100%),
+        url("https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1800&q=85") center 53% / cover;
+    }
+    .hero::after {
+      content: ""; position: absolute; width: 360px; height: 360px; border: 1px solid rgba(53,90,75,.14);
+      border-radius: 50%; left: -180px; bottom: -240px;
+    }
+    .hero-inner { position: relative; z-index: 1; width: 1240px; margin: auto; padding: 56px 34px 86px; }
+    .eyebrow { color: var(--green); font-size: 11px; font-weight: 700; letter-spacing: .2em; }
+    .hero h1 { margin: 20px 0 15px; font-size: clamp(36px, 5.3vw, 66px); line-height: 1.45; letter-spacing: .06em; font-weight: 700; }
+    .hero h1 span { color: var(--green); }
+    .hero-copy { margin: 0; color: #657069; font-size: 14px; line-height: 2; }
+    .hero-note { display: flex; gap: 8px; align-items: center; margin-top: 24px; color: #67756d; font-size: 11px; }
+    .hero-note::before { content: ""; width: 23px; height: 1px; background: var(--orange); }
+
+    .search-wrap { position: relative; z-index: 2; max-width: 1050px; margin: -38px auto 0; padding: 0 28px; }
+    .search-panel {
+      background: var(--white); border: 1px solid rgba(53,90,75,.08); border-radius: 14px;
+      box-shadow: 0 16px 42px rgba(43,54,47,.09); padding: 21px 25px 19px;
+    }
+    .search-title { margin: 0 0 13px; font-size: 11px; font-weight: 700; color: #748078; letter-spacing: .1em; }
+    .search-row { display: flex; align-items: center; gap: 14px; }
+    .search-input-wrap { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+    .search-icon { color: var(--green); font-size: 20px; }
+    .search-input { width: 100%; padding: 10px 0; border: 0; outline: 0; color: var(--ink); font-size: 14px; background: transparent; }
+    .search-input::placeholder { color: #adb3ae; }
+    .search-button { border: 0; border-radius: 8px; background: var(--green); color: white; padding: 12px 28px; cursor: pointer; font-size: 12px; font-weight: 700; transition: background .2s; }
+    .search-button:hover { background: #284537; }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+    .chip { padding: 7px 14px; background: transparent; border: 1px solid var(--line); border-radius: 30px; color: #69736d; cursor: pointer; font-size: 11px; transition: .2s; }
+    .chip:hover, .chip[aria-pressed="true"] { border-color: var(--green); background: var(--green); color: white; }
+
+    .section { max-width: 1172px; margin: 0 auto; padding: 89px 28px 20px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; margin-bottom: 27px; }
+    .section-kicker { color: var(--orange); font-family: var(--serif); font-size: 14px; letter-spacing: .08em; }
+    .section h2 { margin: 7px 0 0; font-size: 26px; letter-spacing: .08em; }
+    .result-count { color: var(--muted); font-size: 11px; }
+    .result-count strong { color: var(--green); font-size: 16px; padding-right: 3px; }
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .card { overflow: hidden; border-radius: 12px; background: var(--white); border: 1px solid #eeece5; transition: transform .25s, box-shadow .25s; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(43,54,47,.1); }
+    .card-image { position: relative; height: 205px; overflow: hidden; background: #e9e5db; }
+    .card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .card:hover .card-image img { transform: scale(1.04); }
+    .card-badge { position: absolute; top: 13px; left: 13px; padding: 6px 11px; border-radius: 30px; background: rgba(255,254,250,.94); color: var(--green); font-size: 10px; font-weight: 700; }
+    .card-body { padding: 18px 19px 17px; }
+    .card-area { display: flex; align-items: center; gap: 5px; color: #929991; font-size: 10px; }
+    .card-area span { color: var(--orange); }
+    .card h3 { margin: 8px 0 7px; font-size: 18px; letter-spacing: .03em; }
+    .card-desc { min-height: 42px; margin: 0; color: #7a827d; font-size: 11px; line-height: 1.9; }
+    .card-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 17px; padding-top: 13px; border-top: 1px solid #efede7; }
+    .card-kind { color: #78817b; font-size: 10px; }
+    .card-actions { display: flex; align-items: center; gap: 12px; }
+    .hours-link { color: #78817b; font-size: 10px; }
+    .hours-link:hover { color: var(--orange); }
+    .map-link { color: var(--green); font-size: 10px; font-weight: 700; }
+    .map-link:hover { color: var(--orange); }
+    .empty { grid-column: 1 / -1; padding: 50px 20px; text-align: center; color: var(--muted); font-size: 13px; }
+
+    .about { max-width: 1172px; margin: 73px auto 0; padding: 0 28px; }
+    .about-inner {
+      display: flex; justify-content: space-between; align-items: center; gap: 30px;
+      padding: 34px 42px; border-radius: 14px; background: #e9eee7;
+    }
+    .about h2 { margin: 8px 0; font-size: 20px; letter-spacing: .06em; }
+    .about p { margin: 0; color: #6d7870; font-size: 11px; line-height: 1.9; }
+    .about-icon { flex: 0 0 64px; height: 64px; display: grid; place-items: center; border: 1px solid #c9d4ca; border-radius: 50%; color: var(--green); font-size: 26px; }
+    footer { margin-top: 62px; padding: 22px 28px; border-top: 1px solid var(--line); text-align: center; color: #929991; font-size: 10px; }
+
+    @media (max-width: 760px) {
+      .topbar { height: 66px; padding: 0 20px; }
+      .nav { gap: 0; }
+      .nav a:not(.nav-cta) { display: none; }
+      .nav-cta { padding: 9px 13px; font-size: 10px; }
+      .hero { min-height: 450px; align-items: end; }
+      .hero::before { inset: 0; background: linear-gradient(90deg, rgba(233,238,231,.97), rgba(233,238,231,.82) 48%, rgba(233,238,231,.18)), url("https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=80") center / cover; }
+      .hero-inner { padding: 75px 23px 75px; }
+      .hero h1 { font-size: 39px; }
+      .hero-copy { font-size: 12px; }
+      .search-wrap { margin-top: -30px; padding: 0 16px; }
+      .search-panel { padding: 18px 17px; }
+      .search-row { gap: 8px; }
+      .search-button { padding: 11px 16px; }
+      .section { padding: 68px 18px 10px; }
+      .section h2 { font-size: 22px; }
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .card-image { height: 160px; }
+      .card-body { padding: 14px; }
+      .card h3 { font-size: 15px; }
+      .card-desc { font-size: 10px; }
+      .about { margin-top: 55px; padding: 0 18px; }
+      .about-inner { padding: 26px 23px; }
+    }
+    @media (max-width: 480px) {
+      .brand-name { font-size: 12px; }
+      .hero h1 { font-size: 34px; }
+      .hero-inner { padding-bottom: 65px; }
+      .search-title { margin-bottom: 8px; }
+      .chips { gap: 6px; margin-top: 12px; }
+      .chip { padding: 7px 11px; font-size: 10px; }
+      .section-heading { align-items: end; }
+      .section h2 { font-size: 19px; }
+      .cards { grid-template-columns: 1fr; gap: 14px; }
+      .card-image { height: 205px; }
+      .card-desc { min-height: 0; }
+      .about-icon { flex-basis: 48px; height: 48px; font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="ふなばし、ごはん日和。トップ">
+      <span class="brand-mark" aria-hidden="true">菜</span>
+      <span class="brand-name">ふなばし、ごはん日和。<small>FUNABASHI FOOD GUIDE</small></span>
+    </a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="#shops">お店を探す</a>
+      <a href="#about">このサイトについて</a>
+      <a class="nav-cta" href="#shops">今日のお店を見つける ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <p class="eyebrow">LOCAL FOOD, LOCAL LOVE.</p>
+        <h1 id="hero-title">今日は、船橋で<br><span>おいしい寄り道。</span></h1>
+        <p class="hero-copy">駅前のにぎわいから、地元で愛される一皿まで。<br>船橋のおいしいお店、見つけてみませんか。</p>
+        <p class="hero-note">あなたの「食べたい」が見つかる、船橋ごはん案内</p>
+      </div>
+    </section>
+
+    <section class="search-wrap" aria-label="お店を検索">
+      <div class="search-panel">
+        <p class="search-title">気分に合わせて、お店を探そう</p>
+        <form class="search-row" id="search-form" role="search">
+          <label class="search-input-wrap" for="shop-search">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input class="search-input" id="shop-search" type="search" placeholder="店名・料理・エリアで検索" autocomplete="off">
+          </label>
+          <button class="search-button" type="submit">探す</button>
+        </form>
+        <div class="chips" role="group" aria-label="料理ジャンル">
+          <button class="chip" type="button" data-category="すべて" aria-pressed="true">すべて</button>
+          <button class="chip" type="button" data-category="和食・海鮮" aria-pressed="false">和食・海鮮</button>
+          <button class="chip" type="button" data-category="ラーメン" aria-pressed="false">ラーメン</button>
+          <button class="chip" type="button" data-category="焼肉" aria-pressed="false">焼肉</button>
+          <button class="chip" type="button" data-category="中華" aria-pressed="false">中華</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="shops" aria-labelledby="shops-title">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">OUR PICKS</span>
+          <h2 id="shops-title">船橋で食べたいお店</h2>
+        </div>
+        <p class="result-count" aria-live="polite">        <strong id="result-count">5</strong> 件のお店</p>
+      </div>
+      <div class="cards" id="shop-cards"></div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="about-inner">
+        <div>
+          <span class="section-kicker">A TASTE OF FUNABASHI</span>
+          <h2 id="about-title">船橋の「おいしい」を、もっと近くに。</h2>
+          <p>気になるお店があったら、地図で場所をチェック。<br>営業時間やメニューなどの最新情報は、お出かけ前に各店舗へご確認ください。</p>
+        </div>
+        <div class="about-icon" aria-hidden="true">♡</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>ふなばし、ごはん日和。 <span aria-hidden="true">·</span> 船橋のおいしいお店案内</footer>
+
+  <script>
+    const shops = [
+      {
+        name: "大乃家食堂",
+        area: "船橋市場",
+        category: "和食・海鮮",
+        kind: "市場のごはん",
+        description: "船橋市場で、旬の魚や市場らしい活気を味わう食堂。",
+        image: "photo-1559847844-5315695dadae",
+        imageAlt: "彩り豊かな魚介料理"
+      },
+      {
+        name: "かいざん 西船橋店",
+        area: "西船橋",
+        category: "ラーメン",
+        kind: "ラーメン",
+        description: "西船橋でラーメンを食べたくなった日に立ち寄りたい一軒。",
+        image: "photo-1569718212165-3a8278d5f624",
+        imageAlt: "湯気の立つラーメン"
+      },
+      {
+        name: "焼肉やまと 船橋本店",
+        area: "船橋駅周辺",
+        category: "焼肉",
+        kind: "焼肉",
+        description: "お肉をしっかり楽しみたい日の、船橋の焼肉店。",
+        image: "photo-1546833999-b9f581a1996d",
+        imageAlt: "焼き上がったお肉の料理"
+      },
+      {
+        name: "東魁楼 本館",
+        area: "船橋駅周辺",
+        category: "中華",
+        kind: "中国料理",
+        description: "船橋の街で親しまれてきた、ゆっくり味わう中国料理。",
+        image: "photo-1526318896980-cf78c088247c",
+        imageAlt: "テーブルに並んだ中華料理"
+      },
+      {
+        name: "将泰庵 船橋本店",
+        area: "船橋駅周辺",
+        category: "焼肉",
+        kind: "和牛料理",
+        description: "和牛を味わいたいときにチェックしたい、船橋の人気店。",
+        image: "photo-1558030006-450675393462",
+        imageAlt: "焼き目のついたステーキ"
+      },
+    ];
+
+    const cards = document.querySelector("#shop-cards");
+    const count = document.querySelector("#result-count");
+    const searchInput = document.querySelector("#shop-search");
+    const chips = [...document.querySelectorAll(".chip")];
+    let activeCategory = "すべて";
+
+    function renderShops() {
+      const query = searchInput.value.trim().toLocaleLowerCase("ja");
+      const filtered = shops.filter((shop) => {
+        const matchesCategory = activeCategory === "すべて" || shop.category === activeCategory;
+        const searchable = `${shop.name} ${shop.area} ${shop.category} ${shop.kind} ${shop.description}`.toLocaleLowerCase("ja");
+        return matchesCategory && searchable.includes(query);
+      });
+
+      count.textContent = filtered.length;
+      cards.innerHTML = filtered.length
+        ? filtered.map((shop) => `
+          <article class="card">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/${shop.image}?auto=format&fit=crop&w=800&q=80" alt="${shop.imageAlt}" loading="lazy">
+              <span class="card-badge">${shop.category}</span>
+            </div>
+            <div class="card-body">
+              <div class="card-area"><span aria-hidden="true">●</span>${shop.area}</div>
+              <h3>${shop.name}</h3>
+              <p class="card-desc">${shop.description}</p>
+              <div class="card-bottom">
+                <span class="card-kind">${shop.kind}</span>
+                <div class="card-actions">
+                  <a class="hours-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${shop.name} ${shop.area} 船橋 営業時間`)}" target="_blank" rel="noopener noreferrer" aria-label="${shop.name}の営業時間を地図で確認">営業時間確認 ↗</a>
+                  <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${shop.name} ${shop.area} 船橋`)}" target="_blank" rel="noopener noreferrer" aria-label="${shop.name}を地図で見る">地図を見る ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>`).join("")
+        : '<p class="empty">お店が見つかりませんでした。別のキーワードやジャンルをお試しください。</p>';
+    }
+
+    document.querySelector("#search-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      renderShops();
+    });
+    searchInput.addEventListener("input", renderShops);
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        activeCategory = chip.dataset.category;
+        chips.forEach((item) => item.setAttribute("aria-pressed", String(item === chip)));
+        renderShops();
+      });
+    });
+
+    renderShops();
+  </script>
+</body>
+</html>
